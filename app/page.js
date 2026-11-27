@@ -1,39 +1,67 @@
 import Link from "next/link";
-import { PACKAGES, priceFor } from "../lib/pricing";
+import { PACKAGES, priceFor, WHATSAPP_LINK } from "../lib/pricing";
 
-const SERVICES = [
+const CHOICES = [
   {
     no: "01",
-    title: "Daily ad videos",
-    body: "A new vertical ad for your product every day — a showcase, a sale announcement, or a wholesale call-to-action. Made for TikTok, Reels and Shorts, with your business name on every frame.",
+    title: "Ad video",
+    body: "A short video ad for your product.",
+    href: "/start?want=ad-video",
   },
   {
     no: "02",
-    title: "Captions & posting",
-    body: "Every video goes out with a written caption, the right hashtags, and at the hour your customers are actually scrolling. You never have to open the apps.",
+    title: "Shorts & Reels",
+    body: "Daily short videos for TikTok, Instagram and YouTube.",
+    href: "/start?want=shorts",
   },
   {
     no: "03",
-    title: "A monthly summary",
-    body: "One short report at the end of the month: what was posted, what people watched, and what we will do better next month. No jargon, no dashboards to learn.",
+    title: "Daily posts",
+    body: "Photo posts with captions, every day.",
+    href: "/start?want=posts",
+  },
+  {
+    no: "04",
+    title: "Not sure yet",
+    body: "Talk to us on WhatsApp, we will suggest.",
+    href: WHATSAPP_LINK,
+    external: true,
   },
 ];
 
 const STEPS = [
   {
     no: "Step 1",
-    title: "Send photos on WhatsApp",
-    body: "Product photos and a price. That is all we need from you — two minutes, from the shop counter.",
+    title: "Sign up free",
+    body: "Two minutes. Your 3 free days start today.",
   },
   {
     no: "Step 2",
-    title: "We make your daily videos",
-    body: "Script, voiceover, music and editing, done the same day. A different ad every day — never a repeat.",
+    title: "Send product photos",
+    body: "On WhatsApp. Just photos and price.",
   },
   {
     no: "Step 3",
-    title: "Posted on schedule",
-    body: "Your accounts stay active every single day, at the times your customers check. You just sell.",
+    title: "We make & post daily",
+    body: "Your video/post is ready and posted on schedule.",
+  },
+];
+
+const SERVICES = [
+  {
+    no: "01",
+    title: "A new ad video every day",
+    body: "A short video about your product, made fresh every day — showing the product, announcing a sale, or inviting shops to buy in bulk. Made for TikTok, Instagram Reels and YouTube Shorts, with your business name on it.",
+  },
+  {
+    no: "02",
+    title: "Captions written, posted for you",
+    body: "Every video goes out with a clear caption and the right hashtags, at the time your customers are scrolling. You never have to open the apps.",
+  },
+  {
+    no: "03",
+    title: "A simple report every month",
+    body: "At the end of the month you get one short report: what was posted, what people watched, and what we will do better next month. Plain words — no dashboards to learn.",
   },
 ];
 
@@ -52,13 +80,12 @@ export default function HomePage() {
             You run the business. We keep it <em>posting.</em>
           </h1>
           <p className="hero-sub">
-            SMSA makes a fresh ad video for your business every day — with captions,
-            hashtags and posting included. Built for busy shop owners, wholesalers
-            and online sellers who have no time to film, edit or upload.
+            We make ad videos and posts for your business every day — and post them
+            for you. You just send photos on WhatsApp.
           </p>
           <div className="hero-ctas">
             <Link href="/start" className="btn btn-accent">
-              Start 3 days free
+              Start 3 free days
             </Link>
             <Link href="#pricing" className="btn btn-outline">
               See pricing
@@ -88,12 +115,91 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* ---------- services ---------- */}
-      <section className="section" id="services">
+      {/* ---------- what do you want to get made ---------- */}
+      <section className="section" id="start-here">
         <div className="wrap">
           <p className="label section-head">
             <span>
-              <span className="no">01</span> — Services
+              <span className="no">01</span> — Start here
+            </span>
+          </p>
+          <h2 className="display section-title">What do you want to get made?</h2>
+          <div className="choice-grid">
+            {CHOICES.map((c) =>
+              c.external ? (
+                <a
+                  className="choice-card"
+                  key={c.no}
+                  href={c.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span className="choice-no">{c.no}</span>
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                  <span className="choice-arrow">→</span>
+                </a>
+              ) : (
+                <Link className="choice-card" key={c.no} href={c.href}>
+                  <span className="choice-no">{c.no}</span>
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                  <span className="choice-arrow">→</span>
+                </Link>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- free trial band ---------- */}
+      <section className="band">
+        <div className="wrap">
+          <p className="label">The free trial</p>
+          <h2 className="display">
+            First 3 days: <em>completely free.</em>
+          </h2>
+          <p>
+            Sign up and your 3 free days start. In these 3 days, get anything made —
+            ad videos, shorts, posts — as much as you want. No card, no payment. On
+            day 4, you choose a package only if you are happy.
+          </p>
+          <Link href="/start" className="btn btn-paper">
+            Start my 3 free days
+          </Link>
+        </div>
+      </section>
+
+      {/* ---------- how it works ---------- */}
+      <section className="section" id="how">
+        <div className="wrap">
+          <p className="label section-head">
+            <span>
+              <span className="no">02</span> — How it works
+            </span>
+          </p>
+          <h2 className="display section-title">Three simple steps.</h2>
+          <div className="cols-3">
+            {STEPS.map((s, i) => (
+              <article className="cell" key={s.no}>
+                <span className="cell-no">
+                  {s.no}
+                  {i < STEPS.length - 1 ? <span className="step-arrow"> →</span> : null}
+                </span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- services ---------- */}
+      <section className="section" id="services" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <p className="label section-head">
+            <span>
+              <span className="no">03</span> — Services
             </span>
           </p>
           <h2 className="display section-title">
@@ -111,36 +217,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------- how it works ---------- */}
-      <section className="section" id="how" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <p className="label section-head">
-            <span>
-              <span className="no">02</span> — How it works
-            </span>
-          </p>
-          <h2 className="display section-title">Two minutes from you. The rest is ours.</h2>
-          <div className="cols-3">
-            {STEPS.map((s, i) => (
-              <article className="cell" key={s.no}>
-                <span className="cell-no">
-                  {s.no}
-                  {i < STEPS.length - 1 ? <span className="step-arrow"> →</span> : null}
-                </span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ---------- pricing ---------- */}
       <section className="section" id="pricing" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <p className="label section-head">
             <span>
-              <span className="no">03</span> — Pricing
+              <span className="no">04</span> — Pricing
             </span>
           </p>
           <h2 className="display section-title">Simple packages. Counted in days, not surprises.</h2>
@@ -166,27 +248,17 @@ export default function HomePage() {
             </tbody>
           </table>
           <p className="price-note">
-            New accounts start with <strong>3 free days</strong> — no card required. Prices are
-            shown in PKR; clients in India and the USA are billed in their local currency
-            (INR / USD) at the equivalent rate.
+            Prices are shown in PKR; clients in India and the USA are billed in
+            their local currency (INR / USD) at the equivalent rate.
           </p>
-        </div>
-      </section>
-
-      {/* ---------- free trial band ---------- */}
-      <section className="band">
-        <div className="wrap">
-          <p className="label">The offer</p>
-          <h2 className="display">
-            First 3 days free. <em>No card.</em>
-          </h2>
-          <p>
-            We make your videos for three days, free. On day 4, you decide — keep going
-            with a package, or stop. Nothing is charged without your word.
-          </p>
-          <Link href="/start" className="btn btn-paper">
-            Start your 3 free days
-          </Link>
+          <div className="pricing-cta">
+            <p>
+              <strong>Every package starts with 3 free days.</strong>
+            </p>
+            <Link href="/start" className="btn btn-ink">
+              Start free first
+            </Link>
+          </div>
         </div>
       </section>
     </>

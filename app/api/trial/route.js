@@ -25,6 +25,7 @@ export async function POST(req) {
     whatsapp: String(body.whatsapp).trim(),
     country: body.country || "Pakistan",
     businessType: body.businessType || "Retail shop",
+    want: body.want ? String(body.want).trim() : "Ad video",
     status: "trial-day-1",
   };
 

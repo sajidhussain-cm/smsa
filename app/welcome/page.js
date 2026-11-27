@@ -11,13 +11,33 @@ const DAYS = [
   { label: "Day 3", state: "Third ad — then you decide", active: false },
 ];
 
+// The /start form passes the chosen label; homepage slugs are mapped too.
+const WANT_LABELS = {
+  "ad-video": "Ad video",
+  shorts: "Shorts & Reels",
+  posts: "Daily posts",
+};
+
+const WANT_NOUN = {
+  "Ad video": "video",
+  "Shorts & Reels": "short video",
+  "Daily posts": "post",
+  "Captions & posts": "post",
+};
+
 export default function WelcomePage({ searchParams }) {
   const business = String(searchParams?.business || "Your business");
   const country = String(searchParams?.country || "Pakistan");
   const region = regionForCountry(country);
+  const wantParam = String(searchParams?.want || "Ad video");
+  const want = WANT_LABELS[wantParam] || wantParam;
+  const wantNoun = WANT_NOUN[want] || "video";
 
   const activateText = encodeURIComponent(
     `Assalam o Alaikum, I want to activate an SMSA package for ${business}.`
+  );
+  const photosText = encodeURIComponent(
+    `Assalam o Alaikum, I am ${business}. I signed up for the 3 free days — I picked: ${want}. Here are my product photos.`
   );
 
   return (
@@ -43,6 +63,32 @@ export default function WelcomePage({ searchParams }) {
                 <p className="d-state">{d.state}</p>
               </div>
             ))}
+          </div>
+
+          <div className="next-step">
+            <p className="label">
+              <span className="no">Your next step</span>
+            </p>
+            {want === "Not sure yet" ? (
+              <p className="next-step-text">
+                You picked: <strong>Not sure yet</strong>. Message us on WhatsApp —
+                tell us about your business and we will suggest what to get made
+                first, inside your free days.
+              </p>
+            ) : (
+              <p className="next-step-text">
+                You picked: <strong>{want}</strong>. Now send your product photos on
+                WhatsApp — your first {wantNoun} will be made in your free days.
+              </p>
+            )}
+            <a
+              className="btn btn-ink"
+              href={`${WHATSAPP_LINK}?text=${photosText}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Send photos on WhatsApp
+            </a>
           </div>
         </div>
       </section>

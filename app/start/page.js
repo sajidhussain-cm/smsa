@@ -1,14 +1,24 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const COUNTRIES = ["Pakistan", "India", "USA", "Other"];
 const BUSINESS_TYPES = ["Retail shop", "Wholesale", "Online store", "Other"];
+const WANT_OPTIONS = ["Ad video", "Shorts & Reels", "Daily posts", "Captions & posts", "Not sure yet"];
 
-export default function StartPage() {
+// Homepage choice cards link here with ?want=<slug>.
+const WANT_FROM_PARAM = {
+  "ad-video": "Ad video",
+  shorts: "Shorts & Reels",
+  posts: "Daily posts",
+};
+
+function StartForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [form, setForm] = useState({
+    want: WANT_FROM_PARAM[searchParams.get("want")] || "Ad video",
     businessName: "",
     ownerName: "",
     whatsapp: "",
@@ -46,6 +56,7 @@ export default function StartPage() {
       business: form.businessName.trim(),
       country: form.country,
       type: form.businessType,
+      want: form.want,
     });
     router.push(`/welcome?${q.toString()}`);
   }
@@ -78,7 +89,22 @@ export default function StartPage() {
         </div>
 
         <form onSubmit={onSubmit} noValidate={false}>
+          <p className="form-lead">
+            Sign up — <strong>your 3 free days start today.</strong> No card. No payment.
+          </p>
+
           {error ? <p className="form-error">{error}</p> : null}
+
+          <div className="field">
+            <label htmlFor="want">What do you want to get made first?</label>
+            <select id="want" value={form.want} onChange={set("want")}>
+              {WANT_OPTIONS.map((w) => (
+                <option key={w} value={w}>
+                  {w}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <div className="field">
             <label htmlFor="businessName">Business name *</label>
@@ -149,5 +175,13 @@ export default function StartPage() {
         </form>
       </div>
     </section>
+  );
+}
+
+export default function StartPage() {
+  return (
+    <Suspense fallback={null}>
+      <StartForm />
+    </Suspense>
   );
 }

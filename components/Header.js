@@ -12,7 +12,7 @@ export default function Header() {
           <Link href="/#how">How it works</Link>
           <Link href="/#pricing">Pricing</Link>
           <Link href="/start" className="nav-cta">
-            Start free
+            Start 3 free days
           </Link>
         </nav>
       </div>
