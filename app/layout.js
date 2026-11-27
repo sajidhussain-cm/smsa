@@ -4,11 +4,35 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 
 export const metadata = {
+  metadataBase: new URL("https://smsa-one.vercel.app"),
   title: "SMSA — Daily social media content for busy businesses",
   description:
     "SMSA makes a fresh ad video for your business every day — captions, hashtags and posting included. First 3 days free.",
   verification: {
     google: "wjDg6l0_hOEXMZTgUWXMk5WvbMuEhHuuexEKktB4h-M",
+  },
+  openGraph: {
+    title: "SMSA — Daily social media content for busy businesses",
+    description:
+      "A fresh ad video for your business every day — captions, hashtags and posting included. First 3 days free.",
+    url: "https://smsa-one.vercel.app/",
+    siteName: "SMSA",
+    type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "SMSA — You run the business. We keep it posting.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SMSA — Daily social media content for busy businesses",
+    description:
+      "A fresh ad video for your business every day — captions, hashtags and posting included. First 3 days free.",
+    images: ["/og.png"],
   },
 };
 
