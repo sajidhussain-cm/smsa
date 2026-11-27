@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+screenshots/
+data/trials.json
+.DS_Store
+*.log
