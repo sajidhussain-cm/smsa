@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
@@ -6,6 +7,9 @@ export const metadata = {
   title: "SMSA — Daily social media content for busy businesses",
   description:
     "SMSA makes a fresh ad video for your business every day — captions, hashtags and posting included. First 3 days free.",
+  verification: {
+    google: "wjDg6l0_hOEXMZTgUWXMk5WvbMuEhHuuexEKktB4h-M",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -23,6 +27,16 @@ export default function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-Y6X9JKSJDP"
+          strategy="afterInteractive"
+        />
+        <Script id="ga-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Y6X9JKSJDP');`}
+        </Script>
       </body>
     </html>
   );
