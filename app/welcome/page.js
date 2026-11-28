@@ -1,4 +1,5 @@
-import { PACKAGES, priceFor, regionForCountry, WHATSAPP_LINK } from "../../lib/pricing";
+import { priceFor, regionForCountry, WHATSAPP_LINK } from "../../lib/pricing";
+import { getPackages } from "../../lib/pricing-server";
 import AdPackDemo from "../../components/AdPackDemo";
 
 export const metadata = {
@@ -25,7 +26,8 @@ const WANT_NOUN = {
   "Captions & posts": "post",
 };
 
-export default function WelcomePage({ searchParams }) {
+export default async function WelcomePage({ searchParams }) {
+  const PACKAGES = await getPackages();
   const business = String(searchParams?.business || "Your business");
   const country = String(searchParams?.country || "Pakistan");
   const region = regionForCountry(country);

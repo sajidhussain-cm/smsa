@@ -943,3 +943,448 @@ a {
     padding: 56px 0 52px;
   }
 }
+
+/* ================= admin panel =================
+   Same paper / ink / vermillion system as the public site, arranged as
+   a working desk: ruled tables, small caps labels, no decoration that
+   does not carry information. */
+
+body.adm-mode .site-header,
+body.adm-mode .site-footer {
+  display: none;
+}
+
+.adm-shell {
+  min-height: 100vh;
+}
+
+.adm-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px 72px;
+}
+
+/* ---------- top bar ---------- */
+
+.adm-topbar {
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 40px;
+}
+
+.adm-topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.adm-topbar-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--accent);
+  padding: 3px 8px 2px;
+  border-radius: 2px;
+}
+
+.adm-nav {
+  display: flex;
+  gap: 22px;
+  margin-left: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.adm-nav a {
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.adm-nav a.active {
+  border-bottom-color: var(--accent);
+}
+
+.adm-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13.5px;
+}
+
+.adm-user-email {
+  color: var(--muted);
+}
+
+.adm-signout {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.adm-signout:hover {
+  border-color: var(--ink);
+}
+
+/* ---------- pages ---------- */
+
+.adm-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+}
+
+.adm-page-title {
+  font-size: clamp(30px, 4vw, 42px);
+  margin-top: 10px;
+}
+
+.adm-page-sub {
+  margin-top: 12px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.adm-stats {
+  display: flex;
+  gap: 26px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.adm-stats strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 5px;
+}
+
+.adm-loading {
+  color: var(--muted);
+  padding: 28px 0;
+}
+
+.adm-notice {
+  max-width: 640px;
+  padding-top: 48px;
+}
+
+.adm-notice h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 16px;
+}
+
+.adm-notice p {
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.adm-empty {
+  border: 1px dashed var(--line-strong);
+  border-radius: 2px;
+  padding: 44px 34px;
+  max-width: 640px;
+}
+
+.adm-empty h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.adm-empty p {
+  color: var(--muted);
+}
+
+.adm-error {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 12px 14px;
+  font-size: 14px;
+  border-radius: 2px;
+}
+
+.adm-error-bar {
+  margin-bottom: 22px;
+}
+
+.adm-success {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  padding: 12px 14px;
+  font-size: 14px;
+  border-radius: 2px;
+}
+
+/* ---------- forms ---------- */
+
+.adm-form {
+  display: grid;
+  gap: 18px;
+}
+
+.adm-field {
+  display: block;
+}
+
+.adm-field > span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.adm-field input,
+.adm-field select,
+.adm-field textarea {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.adm-field input:focus,
+.adm-field select:focus,
+.adm-field textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+/* ---------- login ---------- */
+
+.adm-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.adm-login-card {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 38px 36px 32px;
+  background: var(--paper);
+}
+
+.adm-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.adm-login-card h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.adm-login-sub {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.adm-login-btn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.adm-login-back {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- signups table ---------- */
+
+.adm-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 880px;
+}
+
+.adm-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+.adm-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.adm-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.adm-cell-date {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.adm-cell-main {
+  display: block;
+  font-weight: 600;
+}
+
+.adm-cell-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.adm-wa {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.adm-status {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  padding: 6px 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.adm-status-new {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.adm-cell-notes {
+  min-width: 190px;
+}
+
+.adm-cell-notes textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.adm-cell-notes textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.adm-mini-btn {
+  margin-top: 7px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 2px;
+  padding: 6px 11px;
+  cursor: pointer;
+}
+
+.adm-delete {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.adm-delete:hover {
+  text-decoration: underline;
+}
+
+/* ---------- prices ---------- */
+
+.adm-price-form {
+  display: grid;
+  gap: 34px;
+  max-width: 860px;
+}
+
+.adm-price-group {
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 24px 24px 26px;
+}
+
+.adm-price-group legend {
+  padding: 0 10px;
+}
+
+.adm-price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.adm-savebar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+@media (max-width: 760px) {
+  .adm-price-grid {
+    grid-template-columns: 1fr;
+  }
+  .adm-user-email {
+    display: none;
+  }
+  .adm-main {
+    padding: 0 18px 56px;
+  }
+}

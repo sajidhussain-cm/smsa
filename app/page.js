@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PACKAGES, priceFor, WHATSAPP_LINK } from "../lib/pricing";
+import { priceFor, WHATSAPP_LINK } from "../lib/pricing";
+import { getPackages } from "../lib/pricing-server";
 
 const CHOICES = [
   {
@@ -65,7 +66,8 @@ const SERVICES = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const PACKAGES = await getPackages();
   return (
     <>
       {/* ---------- hero ---------- */}
