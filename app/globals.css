@@ -1,16 +1,16 @@
 /* SMSA — editorial design system.
-   Warm paper, near-black ink, one vermillion accent. No gradients,
+   Full white paper, near-black ink, one vermillion accent. No gradients,
    no glass, no glow. Type does the work. */
 
 :root {
-  --paper: #f7f4ee;
+  --paper: #ffffff;
   --ink: #16130e;
   --accent: #e4572e;
   --line: rgba(22, 19, 14, 0.16);
   --line-strong: rgba(22, 19, 14, 0.38);
   --muted: rgba(22, 19, 14, 0.64);
-  --paper-dim: rgba(247, 244, 238, 0.62);
-  --paper-line: rgba(247, 244, 238, 0.22);
+  --paper-dim: rgba(255, 255, 255, 0.62);
+  --paper-line: rgba(255, 255, 255, 0.22);
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Archivo", Helvetica, Arial, sans-serif;
 }
