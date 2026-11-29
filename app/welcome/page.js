@@ -2,6 +2,10 @@ import { priceFor, regionForCountry, WHATSAPP_LINK } from "../../lib/pricing";
 import { getPackages } from "../../lib/pricing-server";
 import AdPackDemo from "../../components/AdPackDemo";
 
+// Prices can be changed from the admin panel; refresh the cached page
+// about once a minute so edits show up without a redeploy.
+export const revalidate = 60;
+
 export const metadata = {
   title: "Your trial — SMSA",
 };

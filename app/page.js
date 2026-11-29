@@ -2,6 +2,10 @@ import Link from "next/link";
 import { priceFor, WHATSAPP_LINK } from "../lib/pricing";
 import { getPackages } from "../lib/pricing-server";
 
+// Prices can be changed from the admin panel; refresh the cached page
+// about once a minute so edits show up without a redeploy.
+export const revalidate = 60;
+
 const CHOICES = [
   {
     no: "01",

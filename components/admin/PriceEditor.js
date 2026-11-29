@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { PACKAGES } from "../../lib/pricing";
 import { getSupabaseBrowserClient } from "../../lib/supabase/client";
+import { isSupabaseConfigured } from "../../lib/supabase/config";
 
 const CURRENCIES = [
   { code: "PKR", label: "Pakistan — PKR" },
@@ -19,10 +20,27 @@ export default function PriceEditor() {
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Without a database, prices are read and saved through
+  // /api/admin/prices (the site's local settings store).
+  const useLocal = !isSupabaseConfigured();
 
   useEffect(() => {
     let active = true;
     (async () => {
+      if (useLocal) {
+        try {
+          const res = await fetch("/api/admin/prices");
+          if (!res.ok) throw new Error("load failed");
+          const data = await res.json();
+          if (active) setValues(data.values || {});
+        } catch {
+          if (active) {
+            setError("The stored prices could not be loaded. Please refresh.");
+            setValues({});
+          }
+        }
+        return;
+      }
       const supabase = getSupabaseBrowserClient();
       if (!supabase) return;
       // Start from the built-in price list, then lay the stored values
@@ -62,8 +80,44 @@ export default function PriceEditor() {
     e.preventDefault();
     setError("");
     setSaved(false);
+    if (!values) return;
+
+    if (useLocal) {
+      const hasBlank = Object.values(values).some(
+        (value) => !String(value).trim()
+      );
+      if (hasBlank) {
+        setError("No price can be left blank. Fill in every box, then save.");
+        return;
+      }
+      setBusy(true);
+      let ok = false;
+      let serverError = "";
+      try {
+        const res = await fetch("/api/admin/prices", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ values }),
+        });
+        ok = res.ok;
+        if (!ok) {
+          const data = await res.json().catch(() => ({}));
+          serverError = data?.error || "";
+        }
+      } catch {
+        ok = false;
+      }
+      setBusy(false);
+      if (!ok) {
+        setError(serverError || "The prices could not be saved. Please try again.");
+        return;
+      }
+      setSaved(true);
+      return;
+    }
+
     const supabase = getSupabaseBrowserClient();
-    if (!supabase || !values) return;
+    if (!supabase) return;
 
     const rows = Object.entries(values).map(([key, value]) => ({
       key,

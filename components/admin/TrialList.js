@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "../../lib/supabase/client";
+import { isSupabaseConfigured } from "../../lib/supabase/config";
 
 const STATUSES = [
   { value: "new", label: "New" },
@@ -33,8 +34,23 @@ export default function TrialList() {
   const [error, setError] = useState("");
   const [noteDrafts, setNoteDrafts] = useState({});
   const [savingId, setSavingId] = useState("");
+  // Without a database, the signups live in the site's local store and
+  // are managed through /api/admin/trials instead of Supabase.
+  const useLocal = !isSupabaseConfigured();
 
   const load = useCallback(async () => {
+    if (useLocal) {
+      try {
+        const res = await fetch("/api/admin/trials");
+        if (!res.ok) throw new Error("load failed");
+        const data = await res.json();
+        setRows(data.rows || []);
+      } catch {
+        setError("The signups could not be loaded. Please refresh the page.");
+        setRows([]);
+      }
+      return;
+    }
     const supabase = getSupabaseBrowserClient();
     if (!supabase) return;
     const { data, error: loadError } = await supabase
@@ -47,13 +63,37 @@ export default function TrialList() {
       return;
     }
     setRows(data || []);
-  }, []);
+  }, [useLocal]);
 
   useEffect(() => {
     load();
   }, [load]);
 
   async function updateRow(id, patch) {
+    if (useLocal) {
+      setSavingId(id);
+      let ok = false;
+      try {
+        const res = await fetch("/api/admin/trials", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, patch }),
+        });
+        ok = res.ok;
+      } catch {
+        ok = false;
+      }
+      setSavingId("");
+      if (!ok) {
+        setError("That change could not be saved. Please try again.");
+        return false;
+      }
+      setError("");
+      setRows((current) =>
+        current.map((row) => (row.id === id ? { ...row, ...patch } : row))
+      );
+      return true;
+    }
     const supabase = getSupabaseBrowserClient();
     if (!supabase) return false;
     setSavingId(id);
@@ -96,6 +136,27 @@ export default function TrialList() {
         `Delete the signup from ${label}? This cannot be undone.`
       )
     ) {
+      return;
+    }
+    if (useLocal) {
+      setSavingId(row.id);
+      let ok = false;
+      try {
+        const res = await fetch("/api/admin/trials", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: row.id }),
+        });
+        ok = res.ok;
+      } catch {
+        ok = false;
+      }
+      setSavingId("");
+      if (!ok) {
+        setError("That signup could not be deleted. Please try again.");
+        return;
+      }
+      setRows((current) => current.filter((r) => r.id !== row.id));
       return;
     }
     const supabase = getSupabaseBrowserClient();

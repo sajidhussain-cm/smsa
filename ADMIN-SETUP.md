@@ -8,13 +8,43 @@ The admin panel lives at **`/admin`** on the website. It lets you:
 - Change the **package prices** (PKR / INR / USD) — the website picks
   the new prices up within about a minute, with no redeploy.
 
-Until the one-time setup below is done, the website keeps working
-exactly as it does now: signups are kept in a local file and prices
-come from the built-in price list. Nothing breaks either way — but
-note the local signup file does **not** persist on Vercel, so connect
-the database before real clients start signing up.
+---
 
-You need one thing, free:
+## Signing in today — the panel password
+
+The panel works right now, with no setup. Go to **`/admin/login`** and
+sign in with the panel password:
+
+- **Current panel password: `smsa-admin`** (a temporary default)
+
+Anyone with this password can open the panel, so set your own as soon
+as you can:
+
+1. Go to [vercel.com](https://vercel.com), open this site's project.
+2. Open **Settings → Environment Variables** and add, for the
+   **Production** environment:
+
+   | Name | Value |
+   | --- | --- |
+   | `ADMIN_PASSWORD` | a strong password of your choice |
+
+3. Redeploy the site (Deployments → ⋯ on the latest → Redeploy, or any
+   code push). From then on, only your password signs in — the default
+   stops working and everyone is signed out.
+
+Until a database is connected (below), signups and price changes are
+kept in a local file on the server. That file does **not** persist
+across Vercel deployments and may not survive on serverless storage —
+so treat the panel as fully usable for prices and day-to-day checks,
+but connect the database before real clients start signing up.
+
+---
+
+## Optional upgrade — connect the database (Supabase)
+
+Connecting Supabase makes signups and settings permanent, and switches
+the panel sign-in to your own email and password (the panel password
+above then steps aside). You need one thing, free:
 
 - A **Supabase** account — this is the database where signups and
   settings will live.
@@ -98,13 +128,16 @@ create here can ever sign in.
 
 ## If something looks wrong
 
-- **`/admin` says "not switched on yet"** — the environment variables
-  are missing or the site has not been redeployed since they were
-  added. Redo Steps 5–6.
-- **Sign-in says the email and password did not match** — the admin
-  user was not created, or the password differs. Redo Step 3.
-- **Signups still do not appear** — check that
+- **Sign-in says the password did not match** — the panel password is
+  wrong, or a custom `ADMIN_PASSWORD` has been set in Vercel and the
+  default no longer applies. Check the environment variable.
+- **After connecting Supabase, sign-in asks for an email** — that is
+  expected: database mode replaces the panel password. Use the admin
+  user from Step 3; if the email and password do not match, redo
+  Step 3.
+- **Signups still do not appear** — in database mode, check that
   `SUPABASE_SERVICE_ROLE_KEY` was added exactly, and that Step 2 ran
-  without errors.
+  without errors. Without a database, signups are kept in a local
+  file that does not persist on Vercel.
 - **Prices did not change on the site** — wait a full minute (the
   site caches prices briefly), then hard-refresh.

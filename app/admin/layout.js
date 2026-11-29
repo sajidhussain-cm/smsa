@@ -14,12 +14,31 @@ export default function AdminLayout({ children }) {
 
   const [state, setState] = useState("checking"); // checking | ready | signed-out
   const [email, setEmail] = useState("");
+  const [defaultPassword, setDefaultPassword] = useState(false);
 
   // The admin has its own chrome — hide the public site header/footer.
   useEffect(() => {
     document.body.classList.add("adm-mode");
     return () => document.body.classList.remove("adm-mode");
   }, []);
+
+  // No-database mode: the middleware has already checked the panel
+  // session before this page was served, so the shell can render at
+  // once. We only ask the server whether the temporary default
+  // password is still in use, to show the warning banner.
+  useEffect(() => {
+    if (isLoginPage || configured) return;
+    let active = true;
+    fetch("/api/admin/session")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data) setDefaultPassword(Boolean(data.defaultPassword));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isLoginPage, configured]);
 
   useEffect(() => {
     if (isLoginPage || !configured) return;
@@ -41,9 +60,14 @@ export default function AdminLayout({ children }) {
   }, [isLoginPage, configured, router]);
 
   async function signOut() {
-    const supabase = getSupabaseBrowserClient();
-    if (supabase) await supabase.auth.signOut();
+    if (configured) {
+      const supabase = getSupabaseBrowserClient();
+      if (supabase) await supabase.auth.signOut();
+    } else {
+      await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+    }
     router.replace("/admin/login");
+    router.refresh();
   }
 
   if (isLoginPage) {
@@ -53,21 +77,44 @@ export default function AdminLayout({ children }) {
   if (!configured) {
     return (
       <div className="adm-shell">
-        <div className="adm-main">
-          <div className="adm-notice">
-            <h1 className="display">The admin panel is not switched on yet</h1>
-            <p>
-              This site is not connected to its database yet, so trial
-              signups are still kept in a local file. To turn the admin
-              panel on, connect the site to Supabase — the steps are in
-              the <strong>ADMIN-SETUP.md</strong> file in the project
-              folder. It takes about ten minutes and only has to be done
-              once.
-            </p>
-            <Link className="btn btn-ink" href="/">
-              ← Back to the site
+        <header className="adm-topbar">
+          <div className="adm-topbar-inner">
+            <Link href="/admin" className="wordmark">
+              SMSA<sup>®</sup>
             </Link>
+            <span className="adm-topbar-tag">Admin</span>
+            <nav className="adm-nav">
+              <Link href="/admin" className={pathname === "/admin" ? "active" : ""}>
+                Trial signups
+              </Link>
+              <Link
+                href="/admin/prices"
+                className={pathname === "/admin/prices" ? "active" : ""}
+              >
+                Prices
+              </Link>
+              <Link href="/" target="_blank">
+                View site ↗
+              </Link>
+            </nav>
+            <div className="adm-user">
+              <span className="adm-user-email">Panel password</span>
+              <button type="button" className="adm-signout" onClick={signOut}>
+                Sign out
+              </button>
+            </div>
           </div>
+        </header>
+        <div className="adm-main">
+          {defaultPassword && (
+            <p className="adm-error adm-error-bar">
+              You are signed in with the temporary panel password. Set
+              your own with the <strong>ADMIN_PASSWORD</strong>{" "}
+              environment variable in Vercel, then redeploy — see
+              ADMIN-SETUP.md.
+            </p>
+          )}
+          {children}
         </div>
       </div>
     );

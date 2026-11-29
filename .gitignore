@@ -4,6 +4,7 @@ node_modules/
 out/
 screenshots/
 data/trials.json
+data/settings.json
 .DS_Store
 *.log
 screenshots-v2/

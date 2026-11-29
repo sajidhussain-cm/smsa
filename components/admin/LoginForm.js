@@ -38,6 +38,34 @@ export default function LoginForm() {
     router.refresh();
   }
 
+  // No-database mode: the panel password (ADMIN_PASSWORD) is the
+  // sign-in. The server checks it and sets the session cookie.
+  async function onSubmitPanelPassword(e) {
+    e.preventDefault();
+    setError("");
+    setBusy(true);
+    let res = null;
+    try {
+      res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+    } catch {
+      res = null;
+    }
+    setBusy(false);
+    if (!res || !res.ok) {
+      setError(
+        "That password did not match. Please check it and try again."
+      );
+      return;
+    }
+    const next = searchParams.get("next");
+    router.replace(next && next.startsWith("/admin") ? next : "/admin");
+    router.refresh();
+  }
+
   return (
     <div className="adm-login-card">
       <div className="adm-login-brand">
@@ -88,12 +116,33 @@ export default function LoginForm() {
           </form>
         </>
       ) : (
-        <p className="adm-login-sub">
-          The admin panel is not switched on yet. Connect the site to
-          Supabase first — the steps are in the <strong>ADMIN-SETUP.md</strong>{" "}
-          file in the project folder. Once that is done, this page becomes
-          the sign-in screen.
-        </p>
+        <>
+          <p className="adm-login-sub">
+            Sign in with the panel password to see trial signups and
+            manage prices.
+          </p>
+          <form onSubmit={onSubmitPanelPassword} className="adm-form">
+            <label className="adm-field">
+              <span>Panel password</span>
+              <input
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Your panel password"
+              />
+            </label>
+            {error && <p className="adm-error">{error}</p>}
+            <button
+              type="submit"
+              className="btn btn-accent adm-login-btn"
+              disabled={busy}
+            >
+              {busy ? "Signing in…" : "Sign in"}
+            </button>
+          </form>
+        </>
       )}
 
       <Link className="adm-login-back" href="/">
