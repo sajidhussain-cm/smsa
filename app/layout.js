@@ -2,6 +2,7 @@ import "./globals.css";
 import Script from "next/script";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import Motion from "../components/Motion";
 
 export const metadata = {
   metadataBase: new URL("https://smsa-one.vercel.app"),
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
+        <Motion />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-Y6X9JKSJDP"
           strategy="afterInteractive"
