@@ -26,6 +26,10 @@ export default function Footer() {
       </div>
       <div className="wrap footer-base">
         <span>© 2026 SMSA</span>
+        <span className="footer-legal">
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Service</Link>
+        </span>
         <span>Daily videos · Captions · Posted for you</span>
       </div>
     </footer>

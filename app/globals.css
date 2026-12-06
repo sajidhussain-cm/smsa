@@ -270,6 +270,17 @@ a {
 
 /* ---------- sections ---------- */
 
+/* ── Legal pages (privacy / terms) ──────────────────── */
+.legal-doc { max-width: 720px; line-height: 1.65; color: var(--ink); }
+.legal-doc .legal-updated { color: var(--muted); margin-bottom: 8px; }
+.legal-doc h2 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; margin: 32px 0 10px; }
+.legal-doc p { margin: 0 0 12px; color: var(--muted); }
+.legal-doc ul { margin: 0 0 12px; padding-left: 22px; color: var(--muted); }
+.legal-doc li { margin-bottom: 8px; }
+.legal-doc a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
 .section {
   padding: 78px 0;
 }
