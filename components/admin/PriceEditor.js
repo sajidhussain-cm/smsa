@@ -153,8 +153,8 @@ export default function PriceEditor() {
             These are the prices shown on the website. Change any of them
             and save — the site picks the new prices up within about a
             minute, no redeploy needed. Type each price exactly as it
-            should appear, e.g. <em>Rs 5,000</em>, <em>₹1,499</em> or{" "}
-            <em>$19</em>.
+            should appear, e.g. <em>Rs 3,000</em>, <em>₹899</em> or{" "}
+            <em>$11</em>.
           </p>
         </div>
       </div>

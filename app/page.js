@@ -104,7 +104,7 @@ const STATS = [
   { n: "1", label: "WhatsApp chat runs it all" },
 ];
 
-// "Rs 10,000" over 30 days -> "Rs 333 a day". Derived from the package
+// "Rs 8,000" over 30 days -> "Rs 267 a day". Derived from the package
 // itself, so admin price edits keep it correct automatically.
 function perDay(pkg) {
   const amount = Number(String(pkg.prices.PKR).replace(/[^0-9]/g, ""));

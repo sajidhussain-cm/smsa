@@ -57,8 +57,8 @@ no generic tech palette. It should look like a person designed it.
 
 ## Pricing model
 
-- Packages are counted in days: 10 days Rs 5,000 · 20 days Rs 8,000 ·
-  full month (30 days) Rs 10,000 (PKR canonical, in `lib/pricing.js`).
+- Packages are counted in days: 10 days Rs 3,000 · 20 days Rs 5,000 ·
+  full month (30 days) Rs 8,000 (PKR canonical, in `lib/pricing.js`).
 - Every new account gets its **first 3 days free**; day 4 is paid only.
 - Regional billing: Pakistan PKR, India INR, USA USD — equivalents live
   in `lib/pricing.js` and are shown automatically from the signup country.
